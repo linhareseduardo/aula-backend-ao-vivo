@@ -12,6 +12,16 @@ const alunos = [
   { id: 5, nome: 'Carla Souza', media: 8.9 }
 ];
 
+app.get('/', (req, res) => {
+  res.json({ 
+    mensagem: 'API de Alunos',
+    rotas: {
+      listar_todos: '/alunos',
+      buscar_por_id: '/alunos/:id'
+    }
+  });
+});
+
 app.get('/alunos', (req, res) => {
   res.json(alunos);
 });
